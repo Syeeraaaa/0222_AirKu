@@ -7,4 +7,17 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="biru_utama">#FF0277BD</color>
+    <color name="biru_gelap">#FF01579B</color>
+    <color name="biru_muda">#FFE1F5FE</color>
+    <color name="toska">#FF00897B</color>
+    <color name="putih">#FFFFFFFF</color>
+    <color name="latar">#FFF5F9FC</color>
+    <color name="latar_kartu">#FFEAF2F8</color>
+    <color name="teks_utama">#FF1B1F23</color>
+    <color name="teks_sekunder">#FF5F6B76</color>
+    <color name="abu_garis">#FFC5CED6</color>
+    <color name="merah_error">#FFC62828</color>
+    <color name="hijau_sukses">#FF2E7D32</color>
+    <color name="oranye_peringatan">#FFEF6C00</color>
 </resources>
