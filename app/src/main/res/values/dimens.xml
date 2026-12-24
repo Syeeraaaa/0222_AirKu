@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Jarak dan padding -->
+    <dimen name="padding_kecil">8dp</dimen>
+    <dimen name="padding_sedang">16dp</dimen>
+    <dimen name="padding_besar">24dp</dimen>
+    <dimen name="jarak_kecil">4dp</dimen>
+    <dimen name="jarak_sedang">12dp</dimen>
+    <dimen name="jarak_besar">24dp</dimen>
+    <dimen name="jarak_atas_login">48dp</dimen>
+
+    <!-- Komponen -->
+    <dimen name="tinggi_tombol">52dp</dimen>
+    <dimen name="sudut_kartu">12dp</dimen>
+    <dimen name="elevasi_kartu">2dp</dimen>
+    <dimen name="ukuran_ikon">24dp</dimen>
+
+    <!-- Loading -->
+    <dimen name="ukuran_loading">48dp</dimen>
+    <dimen name="ukuran_loading_kecil">20dp</dimen>
+    <dimen name="tebal_loading">2dp</dimen>
+
+    <!-- Foto -->
+    <dimen name="ukuran_foto_produk">72dp</dimen>
+    <dimen name="tinggi_foto_detail">220dp</dimen>
+</resources>
