@@ -7,12 +7,30 @@
     <string name="coba_lagi">Coba Lagi</string>
     <string name="lihat">Lihat</string>
     <string name="tutup">Tutup</string>
+    <string name="tombol_simpan">Simpan</string>
+    <string name="tombol_ubah">Ubah</string>
+    <string name="tombol_hapus">Hapus</string>
+    <string name="tombol_batal">Batal</string>
+    <string name="tombol_ya">Ya</string>
+    <string name="tombol_tambah">Tambah</string>
+    <string name="semua">Semua</string>
+    <string name="cari">Cari</string>
+    <string name="data_kosong">Belum ada data</string>
+    <string name="data_tidak_ditemukan">Data tidak ditemukan</string>
+    <string name="data_tersimpan">Data berhasil disimpan</string>
+    <string name="format_rupiah">Rp%1$s</string>
+    <string name="pilih_tanggal">Pilih tanggal</string>
+    <string name="hapus_tanggal">Hapus filter tanggal</string>
 
     <!-- Label field -->
     <string name="label_nama">Nama</string>
     <string name="label_email">Email</string>
     <string name="label_no_hp">No. HP</string>
     <string name="label_password">Password</string>
+    <string name="label_password_awal">Password Awal</string>
+    <string name="label_password_baru">Password Baru</string>
+    <string name="label_peran">Peran</string>
+    <string name="label_status_akun">Status Akun</string>
 
     <!-- Pesan validasi (sama dengan backend) -->
     <string name="error_nama_wajib">Nama wajib diisi</string>
@@ -23,6 +41,25 @@
     <string name="error_password_wajib">Password wajib diisi</string>
     <string name="error_password_min">Password minimal 8 karakter</string>
     <string name="error_jaringan">Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.</string>
+    <string name="error_nama_produk_wajib">Nama produk wajib diisi</string>
+    <string name="error_jenis_wajib">Jenis produk wajib diisi</string>
+    <string name="error_harga_wajib">Harga wajib diisi</string>
+    <string name="error_harga_format">Harga harus berupa angka bulat dan tidak boleh negatif</string>
+    <string name="error_stok_wajib">Stok wajib diisi</string>
+    <string name="error_stok_format">Stok harus berupa angka bulat dan tidak boleh negatif</string>
+    <string name="error_label_wajib">Label wajib diisi</string>
+    <string name="error_alamat_lengkap_wajib">Alamat lengkap wajib diisi</string>
+    <string name="error_jumlah_wajib">Jumlah wajib diisi</string>
+    <string name="error_jumlah_min">Jumlah minimal 1</string>
+    <string name="error_stok_kurang">Stok tidak mencukupi (sisa %1$d)</string>
+    <string name="error_produk_pilih">Produk wajib dipilih</string>
+    <string name="error_alamat_pilih">Alamat wajib dipilih</string>
+    <string name="error_frekuensi_wajib">Frekuensi wajib diisi</string>
+    <string name="error_hari_wajib">Hari wajib dipilih untuk langganan mingguan</string>
+    <string name="error_tanggal_mulai_wajib">Tanggal mulai wajib diisi</string>
+    <string name="error_foto_format">Format foto harus JPG atau PNG</string>
+    <string name="error_foto_ukuran">Ukuran foto maksimal 2 MB</string>
+    <string name="error_foto_gagal">Foto gagal dibaca, silakan pilih foto lain</string>
 
     <!-- Splash -->
     <string name="splash_memeriksa">Memeriksa sesi…</string>
@@ -38,12 +75,127 @@
     <string name="register_sudah_punya_akun">Sudah punya akun? Masuk</string>
     <string name="register_berhasil">Registrasi berhasil, silakan login</string>
 
-    <!-- Beranda sementara  -->
-    <string name="beranda_admin_judul">Beranda Admin</string>
+    <!-- Judul halaman -->
+    <string name="beranda_admin_judul">Semua Pesanan</string>
     <string name="beranda_pelanggan_judul">Beranda</string>
-    <string name="beranda_halo">Halo, %1$s</string>
-    <string name="beranda_peran">Masuk sebagai %1$s</string>
+    <string name="judul_pesanan_saya">Pesanan Saya</string>
+    <string name="judul_detail_pesanan">Detail Pesanan</string>
+    <string name="judul_langganan_saya">Langganan Saya</string>
+    <string name="judul_tambah_langganan">Tambah Langganan</string>
+    <string name="judul_ubah_langganan">Ubah Langganan</string>
+    <string name="judul_alamat_saya">Alamat Saya</string>
+    <string name="judul_tambah_alamat">Tambah Alamat</string>
+    <string name="judul_ubah_alamat">Ubah Alamat</string>
+    <string name="judul_profil">Profil</string>
+    <string name="judul_ubah_profil">Ubah Profil</string>
+    <string name="judul_kelola_produk">Kelola Produk</string>
+    <string name="judul_detail_produk">Detail Produk</string>
+    <string name="judul_tambah_produk">Tambah Produk</string>
+    <string name="judul_ubah_produk">Ubah Produk</string>
+    <string name="judul_kelola_pelanggan">Kelola Pelanggan</string>
+    <string name="judul_detail_pelanggan">Detail Pelanggan</string>
+    <string name="judul_tambah_pelanggan">Tambah Pelanggan</string>
+    <string name="judul_ubah_pelanggan">Ubah Pelanggan</string>
+    <string name="judul_langganan_pelanggan">Daftar Langganan Pelanggan</string>
+
+    <!-- Menu bawah -->
+    <string name="menu_beranda">Beranda</string>
+    <string name="menu_pesanan">Pesanan</string>
+    <string name="menu_langganan">Langganan</string>
+    <string name="menu_alamat">Alamat</string>
+    <string name="menu_profil">Profil</string>
+    <string name="menu_produk">Produk</string>
+    <string name="menu_pelanggan">Pelanggan</string>
+
+    <!-- Profil -->
     <string name="peran_admin">Admin</string>
     <string name="peran_pelanggan">Pelanggan</string>
-    <string name="beranda_sementara">Halaman ini akan dilengkapi pada tahap berikutnya.</string>
+    <string name="status_aktif">Aktif</string>
+    <string name="status_nonaktif">Nonaktif</string>
+    <string name="tombol_ubah_profil">Ubah Profil</string>
+    <string name="bantuan_password_baru">Kosongkan jika tidak ingin mengganti password</string>
+    <string name="profil_berhasil">Profil berhasil diperbarui</string>
+
+    <!-- Produk -->
+    <string name="cari_produk">Cari nama produk</string>
+    <string name="label_nama_produk">Nama Produk</string>
+    <string name="label_jenis">Jenis</string>
+    <string name="label_deskripsi">Deskripsi (opsional)</string>
+    <string name="label_harga">Harga</string>
+    <string name="label_stok">Stok</string>
+    <string name="label_status_produk">Status Produk</string>
+    <string name="label_foto_produk">Foto Produk (opsional)</string>
+    <string name="info_stok">Stok: %1$d</string>
+    <string name="tombol_galeri">Galeri</string>
+    <string name="tombol_kamera">Kamera</string>
+    <string name="kamera_tidak_ada">Aplikasi kamera tidak ditemukan</string>
+    <string name="hapus_produk_judul">Hapus Produk</string>
+    <string name="hapus_produk_pesan">Yakin ingin menghapus produk ini? Produk yang sudah dipakai pesanan atau langganan akan dinonaktifkan.</string>
+
+    <!-- Form pesanan (di detail produk) -->
+    <string name="judul_form_pesanan">Pesan Produk Ini</string>
+    <string name="label_jumlah">Jumlah</string>
+    <string name="label_alamat_pengantaran">Alamat Pengantaran</string>
+    <string name="label_catatan">Catatan (opsional)</string>
+    <string name="label_total">Total</string>
+    <string name="tombol_pesan">Pesan</string>
+    <string name="info_bayar_cod">Pembayaran tunai saat galon diterima</string>
+    <string name="belum_ada_alamat">Belum ada alamat. Tambahkan alamat terlebih dahulu.</string>
+    <string name="tombol_ke_alamat">Tambah Alamat</string>
+
+    <!-- Pesanan -->
+    <string name="cari_pesanan">Cari nama pelanggan atau produk</string>
+    <string name="cari_pesanan_saya">Cari nama produk</string>
+    <string name="label_tanggal_pesan">Tanggal Pesan</string>
+    <string name="label_pelanggan">Pelanggan</string>
+    <string name="label_produk">Produk</string>
+    <string name="label_alamat">Alamat</string>
+    <string name="label_riwayat_status">Riwayat Status</string>
+    <string name="label_foto_bukti">Foto Bukti Pengantaran</string>
+    <string name="label_foto_bukti_opsional">Foto Bukti Pengantaran (opsional)</string>
+    <string name="info_jumlah">Jumlah: %1$d</string>
+    <string name="tombol_batalkan_pesanan">Batalkan Pesanan</string>
+    <string name="batal_pesanan_judul">Batalkan Pesanan</string>
+    <string name="batal_pesanan_pesan">Yakin ingin membatalkan pesanan ini? Stok akan dikembalikan.</string>
+    <string name="tombol_ubah_status">Ubah ke %1$s</string>
+    <string name="ubah_status_judul">Ubah Status</string>
+    <string name="ubah_status_pesan">Ubah status pesanan menjadi %1$s?</string>
+    <string name="hapus_pesanan_judul">Hapus Pesanan</string>
+    <string name="hapus_pesanan_pesan">Yakin ingin menghapus pesanan ini? Pesanan berstatus Menunggu akan mengembalikan stok.</string>
+
+    <!-- Alamat -->
+    <string name="cari_alamat">Cari label atau isi alamat</string>
+    <string name="label_label_alamat">Label (mis. Rumah, Kantor)</string>
+    <string name="label_alamat_lengkap">Alamat Lengkap</string>
+    <string name="label_catatan_patokan">Catatan Patokan (opsional)</string>
+    <string name="label_jadikan_utama">Jadikan alamat utama</string>
+    <string name="alamat_utama">Utama</string>
+    <string name="tombol_jadikan_utama">Jadikan Utama</string>
+    <string name="hapus_alamat_judul">Hapus Alamat</string>
+    <string name="hapus_alamat_pesan">Yakin ingin menghapus alamat ini?</string>
+
+    <!-- Pelanggan (admin) -->
+    <string name="cari_pelanggan">Cari nama atau no. HP</string>
+    <string name="label_daftar_alamat">Alamat</string>
+    <string name="label_riwayat_pesanan">Riwayat Pesanan</string>
+    <string name="hapus_pelanggan_judul">Hapus Pelanggan</string>
+    <string name="hapus_pelanggan_pesan">Yakin ingin menghapus pelanggan ini? Pelanggan yang sudah memiliki pesanan akan dinonaktifkan.</string>
+
+    <!-- Langganan -->
+    <string name="cari_langganan">Cari nama produk</string>
+    <string name="label_frekuensi">Frekuensi</string>
+    <string name="label_hari">Hari Pengantaran</string>
+    <string name="label_tanggal_mulai">Tanggal Mulai</string>
+    <string name="label_status_langganan">Status Langganan</string>
+    <string name="frekuensi_harian">Harian</string>
+    <string name="frekuensi_mingguan">Mingguan</string>
+    <string name="jadwal_harian">Setiap hari</string>
+    <string name="jadwal_mingguan">Setiap %1$s</string>
+    <string name="info_mulai">Mulai %1$s</string>
+    <string name="jatuh_tempo">Jatuh tempo hari ini</string>
+    <string name="sudah_dipesan_hari_ini">Sudah dipesan hari ini</string>
+    <string name="tombol_pesan_sekarang">Pesan Sekarang</string>
+    <string name="info_produk_alamat_tetap">Produk dan alamat tidak dapat diubah. Hapus lalu buat langganan baru bila ingin menggantinya.</string>
+    <string name="hapus_langganan_judul">Hapus Langganan</string>
+    <string name="hapus_langganan_pesan">Yakin ingin menghapus langganan ini? Pesanan yang sudah dibuat tidak terpengaruh.</string>
 </resources>
