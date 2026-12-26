@@ -1,7 +1,6 @@
 package com.example.a0222_airku.apiservice
 
 import com.example.a0222_airku.repository.SessionManager
-import com.example.airku.apiservice.ApiService
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -16,15 +15,23 @@ val JsonAirKu = Json {
     coerceInputValues = true
 }
 
-// Semua konfigurasi koneksi ke backend ada di sini
+// bagian ini untuk konfigurasi koneksi ke backend
 object ApiConfig {
 
+    // Alamat backend
+    // Emulator       : http://10.0.2.2:3000/
+    // HP + kabel USB : http://localhost:3000/  (jalankan dulu: adb reverse tcp:3000 tcp:3000)
+    // HP + WiFi      : http://IP-LAPTOP:3000/
     const val BASE_URL = "http://10.0.2.2:3000/"
+
+    // Foto disimpan backend di folder uploads (REQ-FIL-04)
+    fun urlFoto(namaFile: String): String = BASE_URL + "uploads/" + namaFile
+
     fun buatService(session: SessionManager): ApiService {
         val klien = OkHttpClient.Builder()
             .addInterceptor(AuthInterceptor(session))               // tempel access token
             .authenticator(TokenAuthenticator(session, BASE_URL))   // 401 -> refresh token otomatis
-            // BASIC: hanya mencatat alamat dan kode status, token tidak ikut tercatat (SRS 5.3)
+            // BASIC: hanya mencatat alamat dan kode status, token tidak ikut tercatat
             .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
             .build()
 
