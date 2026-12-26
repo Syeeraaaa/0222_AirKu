@@ -14,6 +14,7 @@
     <dimen name="sudut_kartu">12dp</dimen>
     <dimen name="elevasi_kartu">2dp</dimen>
     <dimen name="ukuran_ikon">24dp</dimen>
+    <dimen name="ruang_fab">88dp</dimen>
 
     <!-- Loading -->
     <dimen name="ukuran_loading">48dp</dimen>
@@ -23,4 +24,9 @@
     <!-- Foto -->
     <dimen name="ukuran_foto_produk">72dp</dimen>
     <dimen name="tinggi_foto_detail">220dp</dimen>
+
+    <!-- Label status dan riwayat status -->
+    <dimen name="sudut_label">8dp</dimen>
+    <dimen name="tebal_garis_status">2dp</dimen>
+    <dimen name="tinggi_garis_status">16dp</dimen>
 </resources>
