@@ -1,40 +1,43 @@
 package com.example.a0222_airku.apiservice
 
 import com.example.a0222_airku.modeldata.DataRefresh
-import com.example.a0222_airku.modeldata.DataRefreshResponse
-import com.example.a0222_airku.modeldata.DataResponse
 import com.example.a0222_airku.repository.SessionManager
 import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.encodeToString
 import okhttp3.Authenticator
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okhttp3.Route
+import retrofit2.HttpException
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.io.IOException
 
-// bagian ini untuk kalau backend menjawab 401 (access token kedaluwarsa),
-// minta access token baru memakai refresh token, lalu ulangi request-nya.
-// Kalau refresh token juga sudah tidak berlaku, sesi dihapus -> aplikasi kembali ke Login.
+// Dipanggil OkHttp saat backend menjawab 401 (access token kedaluwarsa).
+// Minta access token baru memakai refresh token, lalu ulangi request (REQ-AUT-06).
+// Kalau refresh token juga tidak valid, sesi dihapus -> PetaNavigasi pindah ke Login.
 class TokenAuthenticator(
     private val session: SessionManager,
-    private val baseUrl: String,
+    baseUrl: String,
 ) : Authenticator {
 
-    // Klien terpisah tanpa interceptor/authenticator supaya tidak berputar terus
-    private val klienPolos = OkHttpClient()
+    // Retrofit terpisah tanpa interceptor supaya tidak berputar-putar
+    private val serviceRefresh: ApiService = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .client(OkHttpClient())
+        .addConverterFactory(JsonAirKu.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(ApiService::class.java)
 
     override fun authenticate(route: Route?, response: Response): Request? {
-        val path = response.request.url.encodedPath
-        // Login/register/refresh yang gagal tidak perlu di-refresh
-        if (path.endsWith("auth/login") || path.endsWith("auth/register") || path.endsWith("auth/refresh")) return null
-        // Sudah dicoba sekali tapi tetap 401 -> berhenti
+        // 401 dari login/refresh/logout bukan karena token kedaluwarsa
+        if (response.request.url.encodedPath.contains("/auth/")) return null
+        // sudah pernah dicoba ulang -> berhenti
         if (response.priorResponse != null) return null
 
         synchronized(this) {
-            // Kalau request lain sudah berhasil refresh duluan, pakai token barunya saja
+            // kalau request lain sudah berhasil refresh, pakai token yang baru
             val tokenDipakai = response.request.header("Authorization")?.removePrefix("Bearer ")
             val tokenSekarang = session.ambilAccessTokenSekarang()
             if (tokenSekarang != null && tokenSekarang != tokenDipakai) {
@@ -42,25 +45,21 @@ class TokenAuthenticator(
             }
 
             val refreshToken = session.ambilRefreshTokenSekarang() ?: return null
-            val body = JsonAirKu.encodeToString(DataRefresh(refreshToken))
-                .toRequestBody("application/json".toMediaType())
-            val requestRefresh = Request.Builder().url(baseUrl + "auth/refresh").post(body).build()
-
-            val hasil = try {
-                klienPolos.newCall(requestRefresh).execute()
-            } catch (e: IOException) {
-                return null // gagal jaringan: jangan hapus sesi
-            }
-
-            hasil.use { r ->
-                if (!r.isSuccessful) {
-                    runBlocking { session.hapus() } // refresh token tidak berlaku -> keluar
-                    return null
+            return runBlocking {
+                try {
+                    val data = serviceRefresh.refresh(DataRefresh(refreshToken)).data
+                    if (data == null) {
+                        null
+                    } else {
+                        session.simpanAccessToken(data.accessToken, data.user)
+                        response.request.newBuilder().header("Authorization", "Bearer ${data.accessToken}").build()
+                    }
+                } catch (e: HttpException) {
+                    if (e.code() == 401) session.hapus()
+                    null
+                } catch (e: IOException) {
+                    null
                 }
-                val respon = JsonAirKu.decodeFromString<DataResponse<DataRefreshResponse>>(r.body?.string().orEmpty())
-                val data = respon.data ?: return null
-                runBlocking { session.simpanAccessToken(data.accessToken, data.user) }
-                return response.request.newBuilder().header("Authorization", "Bearer ${data.accessToken}").build()
             }
         }
     }
