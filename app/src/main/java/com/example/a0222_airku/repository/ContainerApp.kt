@@ -2,7 +2,7 @@ package com.example.a0222_airku.repository
 
 import android.content.Context
 import com.example.a0222_airku.apiservice.ApiConfig
-import com.example.airku.apiservice.ApiService
+import com.example.a0222_airku.apiservice.ApiService
 
 interface ContainerApp {
     val sessionManager: SessionManager
